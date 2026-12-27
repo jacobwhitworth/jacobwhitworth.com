@@ -1,10 +1,30 @@
 ---
 import { ButtonLink } from "@/components/ui/button";
-import { HERO_ACTIONS, SITE } from "@/config/site";
+import { GITHUB_LINK, HERO_ACTIONS, LINKEDIN_LINK, SITE } from "@/config/site";
 import Layout from "@/layouts/Layout.astro";
+
+const personSchema = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  jobTitle: "Senior Forward Deployed Engineer",
+  description: SITE.description,
+  url: Astro.site?.href,
+  homeLocation: {
+    "@type": "Place",
+    name: "London, UK",
+  },
+  sameAs: [GITHUB_LINK.href, LINKEDIN_LINK.href],
+};
 ---
 
 <Layout>
+  <script
+    is:inline
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(personSchema)}
+  />
   <section
     aria-label="Introduction"
     class="flex flex-1 flex-col justify-center pt-10 pb-14 md:pb-20"
