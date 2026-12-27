@@ -22,4 +22,4 @@ Personal website for Jacob Whitworth — built with Astro, React, Tailwind CSS v
 - `src/components/ui/` — `shadcn/ui` primitives (`button`, `separator`, `sheet`) and shared `ExternalLink.tsx`
 - `src/lib/utils.ts` — Shared `cn` helper for `shadcn/ui`
 - `src/pages/` — Site routes (`/`, `/coding`, `/art`, `/404`)
-- `public/` — Static assets (favicons)
+- `public/` — Static assets (favicons, `_headers`)
