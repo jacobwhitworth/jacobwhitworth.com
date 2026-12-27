@@ -2,7 +2,7 @@
 import { MobileNav } from "@/components/layout/MobileNav";
 import { ExternalLink } from "@/components/ui/ExternalLink";
 import { Separator } from "@/components/ui/separator";
-import { LINKEDIN_LINK, NAV_INTERNAL, SITE } from "@/config/site";
+import { NAV_EXTERNAL, NAV_INTERNAL, SITE } from "@/config/site";
 
 const pathname = Astro.url.pathname.replace(/\/$/, "") || "/";
 const isCurrent = (href: string) => pathname === href;
@@ -41,11 +41,13 @@ const isCurrent = (href: string) => pathname === href;
           className="mx-1 h-4 data-vertical:self-center"
         />
 
-        <ExternalLink
-          href={LINKEDIN_LINK.href}
-          label={LINKEDIN_LINK.label}
-          className="inline-flex h-11 items-center gap-1.5 px-2 text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
-        />
+        {NAV_EXTERNAL.map((item) => (
+          <ExternalLink
+            href={item.href}
+            label={item.label}
+            className="inline-flex h-11 items-center gap-1.5 px-2 text-sm font-medium text-muted-foreground underline-offset-4 transition-colors hover:text-primary hover:underline"
+          />
+        ))}
       </nav>
 
       <MobileNav client:media="(width < 48rem)" pathname={pathname} />

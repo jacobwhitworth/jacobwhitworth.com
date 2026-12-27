@@ -1,6 +1,6 @@
 ---
 import { ButtonLink } from "@/components/ui/button";
-import { CODING_LINK, SITE } from "@/config/site";
+import { CODING_LINK, GITHUB_LINK, SITE } from "@/config/site";
 import Layout from "@/layouts/Layout.astro";
 ---
 
@@ -13,14 +13,22 @@ import Layout from "@/layouts/Layout.astro";
       <p class="mt-4 text-base leading-relaxed text-muted-foreground">
         Coding projects and case studies are on the way.
       </p>
-      <ButtonLink
-        href="/"
-        label="Back to home"
-        icon="arrow-left"
-        variant="link"
-        size="link"
-        className="mt-8"
-      />
+      <div class="mt-8 flex flex-col items-start gap-4">
+        <ButtonLink
+          href={GITHUB_LINK.href}
+          label={GITHUB_LINK.label}
+          external
+          variant="outline"
+          className="w-full sm:w-auto"
+        />
+        <ButtonLink
+          href="/"
+          label="Back to home"
+          icon="arrow-left"
+          variant="link"
+          size="link"
+        />
+      </div>
     </div>
   </section>
 </Layout>

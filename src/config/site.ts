@@ -23,6 +23,12 @@ export const ART_LINK: NavItem = {
   href: "/art",
 };
 
+export const GITHUB_LINK: NavItem = {
+  label: "GitHub",
+  href: "https://github.com/jacobwhitworth",
+  external: true,
+};
+
 export const LINKEDIN_LINK: NavItem = {
   label: "LinkedIn",
   href: "https://www.linkedin.com/in/jacobwhitworth/",
@@ -30,5 +36,6 @@ export const LINKEDIN_LINK: NavItem = {
 };
 
 export const NAV_INTERNAL: readonly NavItem[] = [CODING_LINK, ART_LINK];
-export const NAV_ITEMS: readonly NavItem[] = [...NAV_INTERNAL, LINKEDIN_LINK];
+export const NAV_EXTERNAL: readonly NavItem[] = [GITHUB_LINK, LINKEDIN_LINK];
+export const NAV_ITEMS: readonly NavItem[] = [...NAV_INTERNAL, ...NAV_EXTERNAL];
 export const HERO_ACTIONS: readonly NavItem[] = [CODING_LINK, LINKEDIN_LINK];
