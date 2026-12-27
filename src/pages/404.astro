@@ -1,0 +1,26 @@
+---
+import { ButtonLink } from "@/components/ui/button";
+import { SITE } from "@/config/site";
+import Layout from "@/layouts/Layout.astro";
+---
+
+<Layout title={`404 — ${SITE.name}`}>
+  <section class="flex flex-1 flex-col justify-center py-14">
+    <div class="max-w-170">
+      <p class="text-sm font-medium tracking-[0.06em] text-primary">404</p>
+      <h1 class="mt-3 text-3xl leading-[1.2] font-normal tracking-[-0.02em] text-balance text-foreground md:text-4xl">
+        Uh oh. Looks like you’ve wandered off the path you naughty sausage dog.
+      </h1>
+      <p class="mt-4 text-base leading-relaxed text-muted-foreground">
+        Let's get you back on track.
+      </p>
+      <ButtonLink
+        href="/"
+        label="Back to home"
+        icon="arrow-left"
+        variant="default"
+        className="mt-8 w-full sm:w-auto"
+      />
+    </div>
+  </section>
+</Layout>

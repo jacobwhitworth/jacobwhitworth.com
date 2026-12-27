@@ -1,9 +1,35 @@
 ---
-import Welcome from "../components/Welcome.astro";
-import Layout from "../layouts/Layout.astro";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
+import { HERO_ACTIONS, SITE } from "@/config/site";
+import Layout from "@/layouts/Layout.astro";
 ---
 
 <Layout>
-  <Button client:load>Click me!</Button>
+  <section
+    aria-label="Introduction"
+    class="flex flex-1 flex-col justify-center pt-10 pb-14 md:pb-20"
+  >
+    <div class="max-w-240">
+      <h1 class="text-3xl leading-[1.2] font-normal tracking-[-0.02em] text-balance text-foreground md:text-5xl md:leading-[1.16] md:tracking-[-0.023em]">
+        {SITE.description}
+      </h1>
+
+      <p class="mt-4.5 text-base leading-normal text-muted-foreground md:mt-5.5">
+        {SITE.location}
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5 md:mt-10">
+        {HERO_ACTIONS.map((item) => (
+          <ButtonLink
+            href={item.href}
+            label={item.label}
+            external={item.external}
+            icon={item.external ? undefined : "arrow-right"}
+            variant={item.external ? "outline" : "default"}
+            className="w-full sm:w-auto"
+          />
+        ))}
+      </div>
+    </div>
+  </section>
 </Layout>

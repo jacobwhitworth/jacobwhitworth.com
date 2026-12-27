@@ -1,46 +1,24 @@
-# Astro Starter Kit: Basics
+# jacobwhitworth.com
 
-```sh
-npm create astro@latest -- --template basics
-```
+Personal website for Jacob Whitworth — built with Astro, React, Tailwind CSS v4, and `shadcn/ui`.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Commands
 
-## 🚀 Project Structure
+| Command                | Action                                                          |
+| :--------------------- | :-------------------------------------------------------------- |
+| `npm install`          | Install dependencies                                            |
+| `npm run dev`          | Start dev server (`astro dev --background` for background mode) |
+| `npm run build`        | Build static production site to `./dist/`                       |
+| `npm run preview`      | Preview the production build locally                            |
+| `npm run check`        | Run Astro and TypeScript type checks                            |
+| `npm run format:check` | Check Prettier formatting                                       |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Structure
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
-
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- `src/config/site.ts` — Single source of truth for identity, copy, navigation, and links
+- `src/styles/global.css` — 7-token WCAG 2.2 palette mapped directly to `shadcn/ui` tokens & typography (`Schibsted Grotesk`)
+- `src/layouts/Layout.astro` — Document shell, skip link, header, main, and footer
+- `src/components/layout/` — Shared `Header.astro`, `MobileNav.tsx` (`shadcn` `Sheet` hydrated only on mobile via `client:media`), and `Footer.astro`
+- `src/components/ui/` — `shadcn/ui` primitives (`button`, `separator`, `sheet`) and shared `ExternalLink.tsx`
+- `src/lib/utils.ts` — Shared `cn` helper for `shadcn/ui`
+- `src/pages/` — Site routes (`/`, `/coding`, `/art`, `/404`)

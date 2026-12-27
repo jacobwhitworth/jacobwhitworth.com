@@ -1,35 +1,25 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
-import { cn } from "cn";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ExternalLink } from "@/components/ui/ExternalLink";
+import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center rounded-md border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-all outline-none select-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 active:not-aria-[haspopup]:translate-y-px disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center justify-center rounded-sm border border-transparent bg-clip-padding text-sm font-medium whitespace-nowrap transition-colors select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/80",
+        default:
+          "bg-primary text-primary-foreground hover:bg-primary/90 active:bg-foreground",
         outline:
-          "border-border bg-background shadow-xs hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
-        secondary:
-          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
-        ghost:
-          "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50",
-        destructive:
-          "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
+          "border-primary bg-transparent text-primary hover:border-foreground hover:bg-secondary hover:text-foreground",
+        ghost: "text-foreground hover:bg-secondary hover:text-primary",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default:
-          "h-9 gap-1.5 px-2.5 in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        xs: "h-6 gap-1 rounded-[min(var(--radius-md),8px)] px-2 text-xs in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-8 gap-1 rounded-[min(var(--radius-md),10px)] px-2.5 in-data-[slot=button-group]:rounded-md has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5",
-        lg: "h-10 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2",
-        icon: "size-9",
-        "icon-xs":
-          "size-6 rounded-[min(var(--radius-md),8px)] in-data-[slot=button-group]:rounded-md [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm":
-          "size-8 rounded-[min(var(--radius-md),10px)] in-data-[slot=button-group]:rounded-md",
-        "icon-lg": "size-10",
+        default: "h-12 gap-2.5 px-6 sm:h-11.5 sm:px-5.5",
+        nav: "h-11 gap-2 px-2",
+        link: "h-11 gap-2 px-0",
       },
     },
     defaultVariants: {
@@ -54,4 +44,44 @@ function Button({
   );
 }
 
-export { Button, buttonVariants };
+interface ButtonLinkProps extends VariantProps<typeof buttonVariants> {
+  href: string;
+  label: string;
+  external?: boolean;
+  icon?: "arrow-right" | "arrow-left";
+  className?: string;
+}
+
+function ButtonLink({
+  href,
+  label,
+  external,
+  icon,
+  variant = "default",
+  size = "default",
+  className,
+}: ButtonLinkProps) {
+  const classes = cn(buttonVariants({ variant, size, className }));
+
+  if (external) {
+    return <ExternalLink href={href} label={label} className={classes} />;
+  }
+
+  return (
+    <a data-slot="button" href={href} className={classes}>
+      {icon === "arrow-left" && (
+        <ArrowLeft className="size-3.5" strokeWidth={1.7} aria-hidden="true" />
+      )}
+      <span>{label}</span>
+      {icon === "arrow-right" && (
+        <ArrowRight
+          className="size-3.5 transition-transform motion-safe:group-hover/button:translate-x-0.5"
+          strokeWidth={1.7}
+          aria-hidden="true"
+        />
+      )}
+    </a>
+  );
+}
+
+export { Button, ButtonLink, buttonVariants };
