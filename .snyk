@@ -7,4 +7,9 @@ ignore:
         reason: Transitive build dep of Astro; no patched npm release yet
         expires: 2027-01-26T00:00:00.000Z
         created: 2026-12-26T15:15:31.177Z
+  SNYK-JS-CSSSELECT-24785834:
+    - '*':
+        reason: Transitive build-only dep via astro > svgo; no patched css-select release on npm yet (latest 7.0.0 still affected)
+        expires: 2027-01-28T00:00:00.000Z
+        created: 2026-12-28T11:15:29.000Z
 patch: {}
